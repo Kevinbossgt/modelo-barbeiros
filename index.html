@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barber Exemplo | Barbearia</title>
+<meta name="description" content="Modelo de página para barbearias — Boss Gestor. Troque nome, fotos, serviços e contactos pelos do cliente real.">
+<!--
+  MODELO BOSS GESTOR — NICHO: BARBEIROS
+  Este ficheiro é um molde. Para usar com um cliente real, troque:
+  1) Nome do negócio (procure "BARBER EXEMPLO" / "Barber Exemplo")
+  2) Fotos (procure os blocos .hero-photo, .about-photo, .team-photo)
+  3) Serviços, equipa, preços, testemunhos e textos de cada secção
+  4) Contactos: WhatsApp (procure "351910000000"), morada, horário, mapa
+  5) Cores: variáveis no :root abaixo
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121212;
+    --ink-2:#1E1E1E;
+    --paper:#FFFFFF;
+    --cream:#F6F3EE;
+    --line:#E5E1DA;
+    --muted:#6F6B64;
+    --gold:#C8973B;
+    --text:#161513;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;color:var(--text);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  h1,h2,h3,h4{font-family:'Anton',sans-serif;font-weight:400;line-height:1.08;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;}
+  .eyebrow svg{width:16px;height:16px;flex:0 0 auto;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:4px;
+    font-weight:800;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;border:none;cursor:pointer;
+    transition:transform .15s ease, background .15s ease, color .15s ease;}
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{background:#000;}
+  .btn-accent{background:var(--gold);color:#17120a;}
+  .btn-accent:hover{background:#b6872f;}
+  .btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:#fff;}
+  .btn-light{background:#fff;color:var(--ink);}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:9px;font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);}
+  .logo svg{width:24px;height:24px;color:var(--gold);flex:0 0 auto;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:none;}
+  .nav-right{display:flex;align-items:center;gap:10px;}
+  .nav-cta{display:none;}
+  .icon-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .icon-btn svg{width:18px;height:18px;}
+  .mobile-toggle{width:42px;height:42px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;}
+  .mobile-menu{display:none;flex-direction:column;background:#fff;border-top:1px solid var(--line);padding:8px 24px 20px;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:14px 0;font-weight:800;text-transform:uppercase;font-size:13.5px;letter-spacing:.04em;border-bottom:1px solid var(--line);}
+  .mobile-menu a:last-child{border-bottom:none;}
+
+  /* HERO */
+  .hero{padding:48px 0 0;background:var(--cream);position:relative;overflow:hidden;}
+  .hero-inner{max-width:740px;margin:0 auto;text-align:center;padding-bottom:34px;}
+  .hero h1{font-size:36px;margin:10px 0 18px;}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p.lead{color:var(--muted);font-size:15.5px;max-width:500px;margin:0 auto 24px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:20px;}
+  .hero-trust{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:13px;flex-wrap:wrap;}
+  .hero-trust .stars{display:flex;gap:2px;color:var(--gold);}
+  .hero-trust svg{width:14px;height:14px;}
+
+  .hero-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:40px;}
+  .hero-photo{aspect-ratio:1/1;overflow:hidden;border-radius:6px;background:var(--ink-2);}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;}
+
+  /* BOOKING BAR */
+  .booking{padding:0 0 60px;position:relative;}
+  .b-card{background:var(--ink);border-radius:10px;margin-top:-34px;position:relative;z-index:2;padding:24px 22px;box-shadow:0 24px 50px -16px rgba(0,0,0,.45);}
+  .b-fields{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:18px;}
+  .b-field label{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+  .b-field label svg{width:13px;height:13px;}
+  .b-field input{width:100%;padding:11px 0;border:none;border-bottom:1.5px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-family:'Inter',sans-serif;font-size:14.5px;}
+  .b-field input::placeholder{color:rgba(255,255,255,.35);}
+  .b-field input:focus{outline:none;border-color:var(--gold);}
+  .b-card .btn{width:100%;}
+
+  /* TICKER */
+  .ticker{background:var(--ink);color:#fff;padding:14px 0;overflow:hidden;white-space:nowrap;}
+  .ticker-track{display:inline-flex;animation:scroll 24s linear infinite;}
+  .ticker-track span{padding:0 26px;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.03em;display:inline-flex;align-items:center;gap:14px;color:#fff;}
+  .ticker-track span svg{width:13px;height:13px;color:var(--gold);flex:0 0 auto;}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* ABOUT */
+  .about{padding:60px 0;background:var(--paper);}
+  .about-grid{display:flex;flex-direction:column;gap:34px;}
+  .about-photo{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/3.3;}
+  .about-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);}
+  .years-badge{position:absolute;bottom:-18px;right:18px;background:var(--gold);color:#17120a;padding:14px 18px;border-radius:8px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.25);}
+  .years-badge b{display:block;font-family:'Anton',sans-serif;font-size:24px;line-height:1;}
+  .years-badge span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;font-weight:800;}
+  .about-text h2{font-size:27px;margin:8px 0 14px;}
+  .about-text p{color:var(--muted);font-size:14.5px;margin-bottom:16px;}
+  .about-list{margin-bottom:20px;}
+  .about-list li{display:flex;gap:10px;padding:9px 0;font-size:14.5px;border-bottom:1px solid var(--line);align-items:flex-start;}
+  .about-list li:last-child{border-bottom:none;}
+  .about-list .check{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-top:1px;}
+
+  /* TEAM */
+  .team{padding:60px 0;background:var(--cream);}
+  .team-grid{display:grid;grid-template-columns:1fr;gap:30px;margin-top:30px;}
+  .team-card{text-align:center;}
+  .team-photo{width:150px;height:150px;border-radius:50%;overflow:hidden;margin:0 auto 16px;border:4px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.14);}
+  .team-photo img{width:100%;height:100%;object-fit:cover;}
+  .team-card h3{font-size:17px;margin-bottom:4px;}
+  .team-card .role{color:var(--gold);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px;}
+  .team-stars{display:flex;justify-content:center;gap:2px;color:var(--gold);}
+  .team-stars svg{width:14px;height:14px;}
+
+  /* SERVICES */
+  .services{padding:60px 0;background:var(--ink);}
+  .services .eyebrow{color:var(--gold);}
+  .services h2{color:#fff;}
+  .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px;}
+  .svc-card{background:var(--ink-2);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:26px 16px;text-align:center;transition:transform .2s ease, border-color .2s ease;}
+  .svc-card:hover{transform:translateY(-4px);border-color:var(--gold);}
+  .svc-icon{width:52px;height:52px;border-radius:50%;margin:0 auto 14px;background:rgba(200,151,59,.12);color:var(--gold);display:flex;align-items:center;justify-content:center;}
+  .svc-icon svg{width:24px;height:24px;}
+  .svc-card h3{color:#fff;font-size:14.5px;margin-bottom:6px;letter-spacing:.02em;}
+  .svc-card p{color:rgba(255,255,255,.55);font-size:12px;}
+
+  /* STATS */
+  .stats{padding:46px 0;background:var(--gold);}
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:center;}
+  .stat b{display:block;font-family:'Anton',sans-serif;font-size:30px;color:#17120a;}
+  .stat span{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#3a2d12;font-weight:800;}
+
+  /* PRICING */
+  .pricing{padding:60px 0;background:var(--paper);}
+  .price-card{background:var(--ink);color:#fff;border-radius:14px;padding:30px;position:relative;overflow:hidden;max-width:480px;margin-top:22px;}
+  .price-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle, rgba(200,151,59,.25), transparent 70%);}
+  .price-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;position:relative;}
+  .price-top h3{color:#fff;font-size:19px;}
+  .price-tag{font-family:'Anton',sans-serif;font-size:28px;color:var(--gold);white-space:nowrap;}
+  .price-card p.desc{color:rgba(255,255,255,.6);font-size:13.5px;margin-bottom:18px;position:relative;}
+  .price-list{position:relative;}
+  .price-list li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14px;color:#fff;}
+  .price-list li.no{color:rgba(255,255,255,.45);}
+  .price-card .btn{width:100%;margin-top:18px;position:relative;}
+
+  /* HOW */
+  .how{padding:60px 0;background:var(--cream);}
+  .step{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .step:last-child{border-bottom:none;}
+  .step b{font-family:'Anton',sans-serif;font-size:22px;color:var(--gold);flex:0 0 42px;}
+  .step h3{font-size:15.5px;margin-bottom:4px;text-transform:none;font-family:'Inter',sans-serif;font-weight:700;color:var(--ink);}
+  .step p{font-size:13.5px;color:var(--muted);}
+
+  /* TESTIMONIALS */
+  .testimonials{padding:60px 0;background:var(--paper);}
+  .tm-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:30px;}
+  .tm-card{background:var(--cream);border-radius:12px;padding:26px;}
+  .tm-stars{display:flex;gap:3px;color:var(--gold);margin-bottom:14px;}
+  .tm-stars svg{width:16px;height:16px;}
+  .tm-card p.quote{font-size:14.5px;color:var(--text);margin-bottom:18px;}
+  .tm-person{display:flex;align-items:center;gap:12px;}
+  .tm-avatar{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;flex:0 0 40px;}
+  .tm-person b{display:block;font-size:14px;text-transform:none;font-family:'Inter',sans-serif;font-weight:700;}
+  .tm-person span{display:block;font-size:12px;color:var(--muted);}
+
+  /* FAQ */
+  .faq{padding:60px 0;background:var(--cream);}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px;cursor:pointer;font-weight:700;font-size:14.5px;}
+  .faq-q .plus{transition:transform .2s ease;color:var(--gold);font-size:22px;flex:0 0 auto;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;padding:0 18px;}
+  .faq-item.open .faq-a{max-height:200px;padding-bottom:16px;}
+  .faq-a p{font-size:14px;color:var(--muted);}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:rgba(255,255,255,.65);padding:52px 0 24px;}
+  footer .logo{color:#fff;}
+  footer .logo svg{color:var(--gold);}
+  footer .logo span{color:var(--gold);}
+  footer p.desc{margin:12px 0 20px;font-size:14px;max-width:320px;}
+  footer h4{color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;}
+  .foot-col{margin-bottom:32px;}
+  .foot-col li{padding:6px 0;font-size:14px;}
+  .foot-phone{color:#fff;font-size:20px;font-weight:400;margin:4px 0;font-family:'Anton',sans-serif;}
+  .foot-note{font-size:12.5px;color:rgba(255,255,255,.4);}
+  .map-box{background:var(--ink-2);border-radius:10px;padding:18px;margin-top:10px;}
+  .map-frame{width:100%;border-radius:8px;overflow:hidden;margin-top:14px;display:none;}
+  .map-frame iframe{width:100%;height:220px;border:0;display:block;}
+  .bottom-bar{border-top:1px solid rgba(255,255,255,.1);margin-top:24px;padding-top:20px;
+    display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:rgba(255,255,255,.4);}
+  .socials{display:flex;gap:10px;}
+  .socials a{width:34px;height:34px;border-radius:50%;background:var(--ink-2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;}
+
+  /* FLOATING WHATSAPP */
+  .wa-float{
+    position:fixed;bottom:20px;right:20px;z-index:60;width:58px;height:58px;border-radius:50%;
+    background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3);
+  }
+  .wa-float svg{width:28px;height:28px;}
+
+  /* WATERMARK / CREDIT BADGE */
+  .bg-watermark{
+    position:fixed;bottom:18px;left:18px;z-index:60;
+    display:flex;align-items:center;gap:6px;
+    background:rgba(18,18,18,.85);color:#EDE3CF;
+    padding:8px 14px;border-radius:999px;font-size:11px;letter-spacing:.03em;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);backdrop-filter:blur(4px);
+  }
+  .bg-watermark b{color:#fff;font-weight:800;}
+  .bg-watermark svg{width:12px;height:12px;opacity:.85;color:var(--gold);}
+  @media (max-width:520px){ .bg-watermark{ font-size:10px;padding:7px 11px; } }
+
+  @media (min-width: 860px){
+    .nav-links{display:flex;gap:30px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.03em;}
+    .mobile-toggle{display:none;}
+    .nav-cta{display:inline-flex;}
+    .hero h1{font-size:58px;}
+    .hero p.lead{font-size:17px;}
+    .hero-photos{grid-template-columns:repeat(4,1fr);gap:10px;}
+    .hero-photo{aspect-ratio:3/4;}
+    .b-card{display:flex;align-items:center;gap:26px;padding:26px 32px;}
+    .b-fields{grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:0;flex:1;}
+    .b-field{padding:0 22px;border-right:1px solid rgba(255,255,255,.12);}
+    .b-field:last-child{border-right:none;}
+    .b-card .btn{width:auto;white-space:nowrap;}
+    .about-grid{flex-direction:row;align-items:center;gap:64px;}
+    .about-grid>div{flex:1;}
+    .team-grid{grid-template-columns:repeat(3,1fr);}
+    .svc-grid{grid-template-columns:repeat(3,1fr);}
+    .stats-grid{grid-template-columns:repeat(4,1fr);}
+    .tm-grid{grid-template-columns:repeat(3,1fr);}
+    .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;}
+  }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-pole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2" width="6" height="20" rx="3"/>
+    <path d="M9 6.5l6 4M9 10.5l6 4M9 14.5l6 4"/>
+  </symbol>
+  <symbol id="icon-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="6" r="3"/>
+    <circle cx="6" cy="18" r="3"/>
+    <line x1="20" y1="4" x2="8.5" y2="15.5"/>
+    <line x1="8.5" y1="8.5" x2="20" y2="20"/>
+  </symbol>
+  <symbol id="icon-razor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 17l6-6 9-7 2 2-7 9-6 6z"/>
+    <path d="M9 11l4 4"/>
+  </symbol>
+  <symbol id="icon-comb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="18" height="4" rx="1"/>
+    <line x1="5" y1="8" x2="5" y2="20"/>
+    <line x1="9" y1="8" x2="9" y2="20"/>
+    <line x1="13" y1="8" x2="13" y2="20"/>
+    <line x1="17" y1="8" x2="17" y2="20"/>
+  </symbol>
+  <symbol id="icon-clipper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="2" width="10" height="13" rx="2"/>
+    <path d="M8 15l-1 3M12 15v3M16 15l1 3"/>
+    <rect x="6" y="18" width="12" height="4" rx="1"/>
+  </symbol>
+  <symbol id="icon-mustache" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 9.3c-1.2-2-3.4-2.9-5.4-2.1C4.1 7.9 2.6 10.1 3.4 12c.5 1.2 2 1.7 2.9 1 .6-.5.8-1.3.5-2 1 .4 1.9 1.2 2.5 2.1.3.5.8.8 1.4.8h2.6c.6 0 1.1-.3 1.4-.8.6-.9 1.5-1.7 2.5-2.1-.3.7-.1 1.5.5 2 .9.7 2.4.2 2.9-1 .8-1.9-.7-4.1-3.2-4.8-2-.8-4.2.1-5.4 2.1z"/>
+  </symbol>
+  <symbol id="icon-cape" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3c2 0 3.5 1.2 4 3l4 2-1 2-3-1.3V13c0 4-2 7-4 8-2-1-4-4-4-8V8.7L4 10l-1-2 4-2c.5-1.8 2-3 4-3z"/>
+  </symbol>
+  <symbol id="icon-star" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17l-5.9 3.5 1.3-6.6-4.9-4.5 6.6-.8z"/>
+  </symbol>
+  <symbol id="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm0 18.22c-1.5 0-2.95-.4-4.21-1.17l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.27-4.38c0-4.58 3.73-8.31 8.31-8.31 2.22 0 4.3.87 5.87 2.44a8.24 8.24 0 0 1 2.43 5.87c0 4.58-3.73 8.26-8.34 8.26z"/>
+  </symbol>
+  <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+</svg>
+
+<header>
+  <nav>
+    <div class="logo"><svg><use href="#icon-pole"/></svg>BARBER <span>EXEMPLO</span></div>
+    <div class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#equipa">Equipa</a>
+      <a href="#precos">Preços</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="nav-right">
+      <a class="icon-btn" href="https://wa.me/351910000000" aria-label="WhatsApp">
+        <svg><use href="#icon-whatsapp"/></svg>
+      </a>
+      <a class="btn btn-accent nav-cta" href="#marcar" style="padding:12px 20px;">Marcar Horário</a>
+      <div class="mobile-toggle" id="menuToggle" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#servicos">Serviços</a>
+    <a href="#equipa">Equipa</a>
+    <a href="#precos">Preços</a>
+    <a href="#marcar">Marcar Horário</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow" style="justify-content:center;"><svg><use href="#icon-pole"/></svg>Barbearia Moderna</p>
+    <h1>Corte Clássico<br>Estilo <em>Moderno</em></h1>
+    <p class="lead">Cortes de precisão, barba alinhada na navalha e atendimento que não demora. Marque o seu horário por WhatsApp em menos de 1 minuto.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-accent" href="https://wa.me/351910000000?text=Ol%C3%A1!%20Gostaria%20de%20marcar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">
+        <svg width="18" height="18"><use href="#icon-whatsapp"/></svg>
+        Marcar no WhatsApp
+      </a>
+      <a class="btn btn-outline" href="#servicos">Ver Serviços</a>
+    </div>
+    <div class="hero-trust">
+      <span class="stars"><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg></span>
+      <span>4.9 — mais de 300 avaliações</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-photos">
+      <div class="hero-photo"><img src="https://images.pexels.com/photos/4625626/pexels-photo-4625626.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Barbeiro a fazer um corte de cabelo à tesoura" loading="lazy"></div>
+      <div class="hero-photo"><img src="https://images.pexels.com/photos/4625648/pexels-photo-4625648.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Acabamento de corte com máquina em degradê" loading="lazy"></div>
+      <div class="hero-photo"><img src="https://images.pexels.com/photos/12464838/pexels-photo-12464838.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Barbeiro a fazer o acabamento com navalha" loading="lazy"></div>
+      <div class="hero-photo"><img src="https://images.pexels.com/photos/3998415/pexels-photo-3998415.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cliente satisfeito após corte de cabelo e barba" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="marcar">
+  <div class="wrap">
+    <div class="b-card">
+      <div class="b-fields">
+        <div class="b-field">
+          <label for="fName"><svg><use href="#icon-user"/></svg>Nome</label>
+          <input type="text" id="fName" placeholder="O seu nome">
+        </div>
+        <div class="b-field">
+          <label for="fPhone"><svg><use href="#icon-phone"/></svg>Telefone</label>
+          <input type="tel" id="fPhone" placeholder="+351 9XX XXX XXX">
+        </div>
+        <div class="b-field">
+          <label for="fDate"><svg><use href="#icon-calendar"/></svg>Data</label>
+          <input type="date" id="fDate">
+        </div>
+        <div class="b-field">
+          <label for="fTime"><svg><use href="#icon-clock"/></svg>Hora</label>
+          <input type="time" id="fTime">
+        </div>
+      </div>
+      <button class="btn btn-accent" onclick="bookAppointment()">Confirmar no WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span><svg><use href="#icon-scissors"/></svg>CORTE CLÁSSICO</span>
+    <span><svg><use href="#icon-clipper"/></svg>FADE DEGRADÊ</span>
+    <span><svg><use href="#icon-razor"/></svg>BARBA NA NAVALHA</span>
+    <span><svg><use href="#icon-mustache"/></svg>BIGODE &amp; BARBA</span>
+    <span><svg><use href="#icon-cape"/></svg>CORTE INFANTIL</span>
+    <span><svg><use href="#icon-comb"/></svg>COMBO CORTE+BARBA</span>
+    <span><svg><use href="#icon-scissors"/></svg>CORTE CLÁSSICO</span>
+    <span><svg><use href="#icon-clipper"/></svg>FADE DEGRADÊ</span>
+    <span><svg><use href="#icon-razor"/></svg>BARBA NA NAVALHA</span>
+    <span><svg><use href="#icon-mustache"/></svg>BIGODE &amp; BARBA</span>
+    <span><svg><use href="#icon-cape"/></svg>CORTE INFANTIL</span>
+    <span><svg><use href="#icon-comb"/></svg>COMBO CORTE+BARBA</span>
+  </div>
+</div>
+
+<section class="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="about-photo">
+          <img src="https://images.pexels.com/photos/18090356/pexels-photo-18090356.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Interior clássico da barbearia com fila de cadeiras" loading="lazy">
+        </div>
+        <div class="years-badge"><b>+10</b><span>Anos de Ofício</span></div>
+      </div>
+      <div class="about-text">
+        <p class="eyebrow"><svg><use href="#icon-pole"/></svg>A Nossa Barbearia</p>
+        <h2>Tradição e Técnica, Num Só Lugar</h2>
+        <p>Mais do que um corte, uma experiência. Juntamos as técnicas clássicas de barbearia às tendências atuais, num espaço pensado para o seu à-vontade.</p>
+        <ul class="about-list">
+          <li><span class="check">✓</span> Barbeiros certificados, em constante atualização</li>
+          <li><span class="check">✓</span> Navalha, toalha quente e acabamento de precisão</li>
+          <li><span class="check">✓</span> Produtos premium para cabelo e barba</li>
+          <li><span class="check">✓</span> Ambiente descontraído, sem pressa</li>
+        </ul>
+        <a class="btn btn-primary" href="#equipa">Conhecer a Equipa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="equipa">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center;display:flex;width:100%;"><svg><use href="#icon-scissors"/></svg>Quem Corta</p>
+    <h2 style="text-align:center;font-size:27px;">A Nossa Equipa</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-photo"><img src="https://images.pexels.com/photos/8552627/pexels-photo-8552627.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Rúben Silva, barbeiro" loading="lazy"></div>
+        <h3>Rúben Silva</h3>
+        <p class="role">Master Barber</p>
+        <div class="team-stars"><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg></div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo"><img src="https://images.pexels.com/photos/20302331/pexels-photo-20302331.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tiago Alves, barbeiro sénior" loading="lazy"></div>
+        <h3>Tiago Alves</h3>
+        <p class="role">Barbeiro Sénior</p>
+        <div class="team-stars"><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg></div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo"><img src="https://images.pexels.com/photos/20302333/pexels-photo-20302333.jpeg?auto=compress&cs=tinysrgb&w=400" alt="André Costa, especialista em barba" loading="lazy"></div>
+        <h3>André Costa</h3>
+        <p class="role">Especialista em Barba</p>
+        <div class="team-stars"><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="wrap">
+    <p class="eyebrow"><svg><use href="#icon-scissors"/></svg>O Que Fazemos</p>
+    <h2>Serviços</h2>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-icon"><svg><use href="#icon-scissors"/></svg></div>
+        <h3>Corte Clássico</h3>
+        <p>Corte preciso, adaptado ao seu estilo.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg><use href="#icon-clipper"/></svg></div>
+        <h3>Fade &amp; Degradê</h3>
+        <p>Transições perfeitas, do zero ao topo.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg><use href="#icon-razor"/></svg></div>
+        <h3>Barba na Navalha</h3>
+        <p>Toalha quente e acabamento nítido.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg><use href="#icon-mustache"/></svg></div>
+        <h3>Bigode &amp; Barba</h3>
+        <p>Aparar e modelar com precisão.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg><use href="#icon-comb"/></svg></div>
+        <h3>Sobrancelha</h3>
+        <p>Limpeza e definição do olhar.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg><use href="#icon-cape"/></svg></div>
+        <h3>Corte Infantil</h3>
+        <p>Paciência e cuidado para os mais novos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b>+10 Anos</b><span>De Experiência</span></div>
+      <div class="stat"><b>5.000+</b><span>Cortes Realizados</span></div>
+      <div class="stat"><b>4.9★</b><span>Avaliação Google</span></div>
+      <div class="stat"><b>100%</b><span>Navalha Descartável</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="precos">
+  <div class="wrap">
+    <p class="eyebrow"><svg><use href="#icon-pole"/></svg>Mais Pedido</p>
+    <h2 style="font-size:26px;">O Combo Favorito dos Nossos Clientes</h2>
+    <div class="price-card">
+      <div class="price-top">
+        <h3>Combo Corte + Barba</h3>
+        <div class="price-tag">25€</div>
+      </div>
+      <p class="desc">O pacote completo para sair com o visual tratado da cabeça aos pés.</p>
+      <ul class="price-list">
+        <li><span class="check" style="background:var(--gold);color:#17120a;">✓</span> Corte à tesoura ou máquina, à sua escolha</li>
+        <li><span class="check" style="background:var(--gold);color:#17120a;">✓</span> Barba na navalha com toalha quente</li>
+        <li><span class="check" style="background:var(--gold);color:#17120a;">✓</span> Acabamento com produtos premium</li>
+        <li class="no"><span class="check" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.5);">✗</span> Sem espera — horário marcado é horário cumprido</li>
+      </ul>
+      <a class="btn btn-accent" href="#marcar">Marcar Este Combo</a>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <p class="eyebrow"><svg><use href="#icon-pole"/></svg>Como Funciona</p>
+    <h2 style="font-size:26px;margin-bottom:10px;">Três Passos Simples</h2>
+    <div style="margin-top:20px;">
+      <div class="step"><b>01</b><div><h3>Contacte-nos pelo WhatsApp</h3><p>Diga-nos o que procura e escolha o serviço.</p></div></div>
+      <div class="step"><b>02</b><div><h3>Escolha o barbeiro e o horário</h3><p>Confirmamos a sua marcação em poucos minutos.</p></div></div>
+      <div class="step"><b>03</b><div><h3>Apareça e relaxe</h3><p>Do resto tratamos nós — chegue e descontraia.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <p class="eyebrow"><svg><use href="#icon-star"/></svg>Quem Já Passou Por Cá</p>
+    <h2 style="font-size:26px;">O Que Dizem os Clientes</h2>
+    <div class="tm-grid">
+      <div class="tm-card">
+        <div class="tm-stars"><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg></div>
+        <p class="quote">"Melhor fade que já fiz. Atenção ao detalhe incrível e o ambiente é muito bom."</p>
+        <div class="tm-person">
+          <div class="tm-avatar">JP</div>
+          <div><b>João P.</b><span>Fade Degradê</span></div>
+        </div>
+      </div>
+      <div class="tm-card">
+        <div class="tm-stars"><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg></div>
+        <p class="quote">"A barba na navalha com toalha quente é outro nível. Nunca mais fui a outro lado."</p>
+        <div class="tm-person">
+          <div class="tm-avatar">MC</div>
+          <div><b>Miguel C.</b><span>Barba na Navalha</span></div>
+        </div>
+      </div>
+      <div class="tm-card">
+        <div class="tm-stars"><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg></div>
+        <p class="quote">"Marcar pelo WhatsApp é super rápido e cumprem sempre a hora marcada. Recomendo."</p>
+        <div class="tm-person">
+          <div class="tm-avatar">RF</div>
+          <div><b>Rui F.</b><span>Combo Corte + Barba</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <p class="eyebrow"><svg><use href="#icon-scissors"/></svg>Dúvidas</p>
+    <h2 style="font-size:26px;margin-bottom:20px;">Perguntas Frequentes</h2>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Preciso de marcação prévia? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Recomendamos sempre marcação prévia por WhatsApp, para garantir o barbeiro e horário da sua preferência.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Que formas de pagamento aceitam? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Aceitamos numerário, MB WAY e cartão.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Fazem corte e barba no mesmo dia? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Sim, o nosso combo mais pedido junta corte e barba na navalha na mesma marcação.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Atendem crianças? <span class="plus">+</span></div>
+      <div class="faq-a"><p>Sim, temos corte infantil com paciência e cuidado redobrado.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="logo"><svg><use href="#icon-pole"/></svg>BARBER <span>EXEMPLO</span></div>
+        <p class="desc">Barbearia de confiança, corte preciso e navalha afiada.</p>
+        <h4>Fale Connosco</h4>
+        <div class="foot-phone">+351 910 000 000</div>
+        <span class="foot-note">Chamada para a rede móvel nacional</span>
+      </div>
+      <div class="foot-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li>Corte Clássico</li>
+          <li>Fade &amp; Degradê</li>
+          <li>Barba na Navalha</li>
+          <li>Bigode &amp; Barba</li>
+          <li>Corte Infantil</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Horário</h4>
+        <p style="font-size:14px;margin-bottom:4px;">Rua do Exemplo, 123<br>1000-000 Lisboa</p>
+        <p style="font-size:13px;color:rgba(255,255,255,.45);margin:10px 0 14px;">
+          Terça–Sexta 09:00–19:00<br>
+          Sábado 09:00–17:00 · Domingo Fechado
+        </p>
+        <div class="map-box">
+          <button class="btn btn-light" style="width:100%;" onclick="showMap(this)">Mostrar Mapa</button>
+          <div class="map-frame" id="mapFrame">
+            <iframe src="https://www.google.com/maps?q=Lisboa&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+      </div>
+      <div>© 2026 Barber Exemplo, Lda. NIF 000 000 000 — Modelo Boss Gestor</div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/351910000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm0 18.22c-1.5 0-2.95-.4-4.21-1.17l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.27-4.38c0-4.58 3.73-8.31 8.31-8.31 2.22 0 4.3.87 5.87 2.44a8.24 8.24 0 0 1 2.43 5.87c0 4.58-3.73 8.26-8.34 8.26z"/></svg>
+</a>
+
+<a class="bg-watermark" href="https://bossgestor.com" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><use href="#icon-pole"/></svg>
+  Criado por <b>BOSS GESTOR</b>
+</a>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  function toggleFaq(el){
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  }
+
+  function showMap(btn){
+    document.getElementById('mapFrame').style.display = 'block';
+    btn.style.display = 'none';
+  }
+
+  function bookAppointment(){
+    const name = document.getElementById('fName').value || '—';
+    const phone = document.getElementById('fPhone').value || '—';
+    const date = document.getElementById('fDate').value || '—';
+    const time = document.getElementById('fTime').value || '—';
+    const msg = `Olá! Gostaria de marcar um horário.\nNome: ${name}\nTelefone: ${phone}\nData preferida: ${date}\nHora preferida: ${time}`;
+    window.open('https://wa.me/351910000000?text=' + encodeURIComponent(msg), '_blank');
+  }
+</script>
+
+</body>
+</html>
